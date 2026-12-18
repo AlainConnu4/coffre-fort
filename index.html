@@ -9,7 +9,8 @@ const HIDING_PLACE = "Montez sous les tuiles, là où les souvenirs dorment dans
 </script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#23413f,#0a1a1b 50%,#03090c 90%);color:#ead4a2;text-align:center;overflow-x:hidden;--gold:linear-gradient(125deg,#704521,#eac788 18%,#866036 40%,#f1d599 64%,#8d5a28 88%,#ffdfa1)}
+html,body{overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;margin:0;height:100dvh;display:grid;grid-template:100% / 100%;place-items:center;background:radial-gradient(ellipse at 50% 42%,#23413f,#0a1a1b 50%,#03090c 90%);color:#ead4a2;text-align:center;--gold:linear-gradient(125deg,#704521,#eac788 18%,#866036 40%,#f1d599 64%,#8d5a28 88%,#ffdfa1)}
 body:after,.door:after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E") repeat;background-size:170px;opacity:.105}
 body:after{position:fixed}
 main{width:min(86vw,610px,73svh);padding:36px 0 24px;container-type:inline-size}
@@ -86,11 +87,11 @@ main{padding:16px 0}
 .scene:not(.webgl) .door{transition-duration:1s;transition-delay:.55s}
 .scene:not(.webgl) .open .door{transition-duration:2.12s;transition-delay:4.04s}
 .scene:not(.webgl) .handle{transition-duration:1s}
-main{width:min(97vw,92svh,650px);padding:24px 0}
-.scene{margin:10cqw 0 6cqw}
+main{position:relative;width:min(97vw,calc(90dvh - 166px),650px);padding:0}
+.scene{margin:9cqw 0 0}
 h1{font-size:11.5cqw;margin:3cqw 0}
 #hint{width:85%;margin:auto;text-wrap:balance;font-size:clamp(16px,4.6cqw,21px);min-height:3em}
-#status{min-height:3em;padding:0 6vw}
+#status{position:absolute;inset:100% 0 auto;margin:3cqw auto 0;font-size:clamp(13px,3.8cqw,17px)}
 .handle{padding:0;border:0;outline:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 .handle:before{inset:10%}
 .handle:after{inset:32%}
@@ -101,7 +102,7 @@ h1{font-size:11.5cqw;margin:3cqw 0}
 #message{cursor:pointer;touch-action:manipulation;outline:none}
 #place{font:italic 4.65cqw/1.23 'Snell Roundhand','Apple Chancery',Georgia,serif}
 .scene,.wheel{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-@media(max-height:500px){main{padding:0;width:78svh}.ornament,#status:empty{display:none}.scene{margin:0}#hint{min-height:0}}
+@media(max-height:500px){main{width:min(96vw,75dvh)}.ornament{display:none}.scene{margin:3cqw 0 0}#hint{min-height:2.5em;font-size:clamp(13px,4.6cqw,16px)}}
 .webgl .lock{translate:6.7cqw 0;transform:perspective(315cqw) rotateX(-10deg) rotateY(18deg) scale(.93)}
 .webgl .handle{left:57%}
 </style>
