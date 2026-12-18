@@ -9,6 +9,7 @@ const HIDING_PLACE = "Montez sous les tuiles, là où les souvenirs dorment dans
 </script>
 <style>
 *{box-sizing:border-box}
+html{height:100%;background-color:#03090c}
 html,body{overflow:hidden;overscroll-behavior:none}
 body{position:fixed;inset:0;margin:0;height:100dvh;display:grid;grid-template:100% / 100%;place-items:center;background:radial-gradient(ellipse at 50% 42%,#23413f,#0a1a1b 50%,#03090c 90%);color:#ead4a2;text-align:center;--gold:linear-gradient(125deg,#704521,#eac788 18%,#866036 40%,#f1d599 64%,#8d5a28 88%,#ffdfa1)}
 body:after,.door:after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E") repeat;background-size:170px;opacity:.105}
